@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Books | Sunil Kumar Narayanan</title>
+  <meta name="description" content="Bookshelf and reading list for Sunil Kumar Narayanan, synced with Goodreads." />
+  <link rel="icon" type="image/webp" href="/assets/img/prof_pic.webp" />
+  <script>
+    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f2f0ea;
+      --border: rgba(24, 24, 27, 0.10);
+      --border-strong: rgba(24, 24, 27, 0.22);
+      --fg: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --accent: #2563eb;
+      --badge-bg: #eef2ff;
+      --badge-fg: #3730a3;
+      --nav-bg: rgba(250, 249, 246, 0.86);
+    }
+    html.dark {
+      --bg: #0b0d11;
+      --surface: #12151c;
+      --surface-muted: #181c26;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --fg: #f4f4f5;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --accent: #38bdf8;
+      --badge-bg: rgba(56, 189, 248, 0.14);
+      --badge-fg: #7dd3fc;
+      --nav-bg: rgba(11, 13, 17, 0.84);
+    }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .font-serif-display { font-family: "Instrument Serif", Georgia, serif; }
+    .font-mono-meta { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .spectral-bar { background: linear-gradient(90deg, #6366f1 0%, #3b82f6 22%, #06b6d4 44%, #10b981 64%, #f59e0b 82%, #ef4444 100%); }
+    .site-surface { background-color: var(--surface); border-color: var(--border); }
+    .site-surface-muted { background-color: var(--surface-muted); border-color: var(--border); }
+    .site-border { border-color: var(--border); }
+    .site-text-muted { color: var(--muted); }
+    .site-text-subtle { color: var(--subtle); }
+    .site-accent-pill { background-color: var(--badge-bg); color: var(--badge-fg); }
+    .site-link { color: var(--accent); }
+    .site-nav { background-color: var(--nav-bg); backdrop-filter: blur(12px); border-color: var(--border); }
+
+    .book-card { transition: border-color 0.2s ease, transform 0.2s ease; }
+    .book-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .book-cover-spine { box-shadow: inset 6px 0 12px rgba(0,0,0,0.28), 0 8px 20px rgba(0,0,0,0.25); }
+    .tab-active { background-color: var(--fg); color: var(--bg); }
+  </style>
+</head>
+<body class="antialiased min-h-screen">
+  <div class="h-[2px] w-full spectral-bar opacity-90"></div>
+
+  <header class="site-nav sticky top-0 z-40 border-b">
+    <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight text-sm hover:opacity-80 transition-opacity">
+        <span class="w-2.5 h-2.5 rounded-full spectral-bar"></span>
+        <span>Sunil Kumar</span>
+        <span class="font-mono-meta text-xs site-text-subtle hidden sm:inline">/ @gaussiannerf</span>
+      </a>
+      <nav class="flex items-center gap-5 text-xs sm:text-sm font-medium">
+        <a href="/" class="site-text-muted hover:opacity-100 transition-opacity">Home</a>
+        <a href="/research/" class="site-text-muted hover:opacity-100 transition-opacity">Research</a>
+        <a href="/books/" style="color: var(--fg);" class="relative after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-[2px] after:rounded-full after:bg-sky-400">Books</a>
+        <a href="/assets/pdf/sunil_academic_cv_official.pdf" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full border site-border site-surface text-xs font-medium hover:opacity-85 transition-opacity">CV ↗</a>
+        <button onclick="toggleTheme()" aria-label="Toggle color theme" class="p-1.5 rounded-lg border site-border site-surface-muted hover:opacity-80">
+          <span id="theme-icon">☀️</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 pt-12 pb-24 space-y-12">
+    <section class="space-y-4 border-b site-border pb-8">
+      <a href="/" class="text-xs font-mono-meta site-text-subtle hover:opacity-100 inline-flex items-center gap-1.5">← Back to Home</a>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">Books &amp; Reading</h1>
+          <p class="text-sm sm:text-base site-text-muted leading-relaxed">
+            Mostly non-fiction: memoirs, history, and investigative journalism. Synced automatically from my Goodreads shelves.
+          </p>
+        </div>
+        <div class="flex flex-col items-start md:items-end gap-1.5 shrink-0">
+          <a id="goodreads-profile-link" href="https://www.goodreads.com/user/show/206651661-sunil-kumar-narayanan" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg text-xs font-medium site-surface border site-border hover:opacity-80 transition-opacity inline-flex items-center gap-1.5">
+            Goodreads Profile ↗
+          </a>
+          <span id="sync-status" class="text-[11px] font-mono-meta site-text-subtle"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-3 gap-4">
+      <div class="rounded-2xl border site-surface p-4 sm:p-5">
+        <div id="stat-reading" class="text-2xl sm:text-3xl font-semibold font-mono-meta">-</div>
+        <div class="text-xs site-text-muted mt-1">Currently Reading</div>
+      </div>
+      <div class="rounded-2xl border site-surface p-4 sm:p-5">
+        <div id="stat-read" class="text-2xl sm:text-3xl font-semibold font-mono-meta">-</div>
+        <div class="text-xs site-text-muted mt-1">Books Read</div>
+      </div>
+      <div class="rounded-2xl border site-surface p-4 sm:p-5">
+        <div id="stat-favs" class="text-2xl sm:text-3xl font-semibold font-mono-meta">-</div>
+        <div class="text-xs site-text-muted mt-1">5★ Favorites</div>
+      </div>
+    </section>
+
+    <section id="currently-reading-section" class="space-y-5">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <h2 class="text-lg font-semibold tracking-tight">Currently Reading</h2>
+      </div>
+      <div id="currently-reading-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <section class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b site-border pb-4">
+        <div class="inline-flex flex-wrap items-center gap-1.5">
+          <button data-tab="read" onclick="setTab('read')" class="shelf-tab px-3 py-1.5 rounded-lg text-xs font-medium border site-border transition-colors">Read</button>
+          <button data-tab="favorites" onclick="setTab('favorites')" class="shelf-tab px-3 py-1.5 rounded-lg text-xs font-medium border site-border transition-colors">5★ Favorites</button>
+          <button data-tab="toRead" onclick="setTab('toRead')" class="shelf-tab px-3 py-1.5 rounded-lg text-xs font-medium border site-border transition-colors">Want to Read</button>
+        </div>
+
+        <input
+          id="book-search"
+          type="search"
+          placeholder="Filter by title, author, or tag..."
+          oninput="renderShelf()"
+          class="w-full sm:w-64 px-3 py-1.5 rounded-lg text-xs site-surface border site-border focus:outline-none focus:ring-1 focus:ring-sky-400"
+        />
+      </div>
+
+      <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <p id="empty-state" class="hidden text-sm site-text-muted py-8 text-center">No books match that filter.</p>
+    </section>
+
+    <!-- Hidden containers for live client-side Goodreads widget sync -->
+    <div class="hidden" aria-hidden="true">
+      <div id="gr_custom_widget_17101"></div>
+      <div id="gr_custom_widget_17102"></div>
+      <div id="gr_custom_widget_17103"></div>
+    </div>
+  </main>
+
+  <footer class="border-t site-border">
+    <div class="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs site-text-subtle">
+      <div>© 2026 Sunil Kumar Narayanan</div>
+      <div class="flex items-center gap-4">
+        <a href="/" class="hover:underline">Home</a>
+        <a href="/research/" class="hover:underline">Research</a>
+        <a href="/books/" class="hover:underline">Books</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let booksData = { currentlyReading: [], read: [], toRead: [] };
+    let activeTab = 'read';
+
+    function syncThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      syncThemeIcon();
+    }
+    syncThemeIcon();
+
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderStars(n) {
+      if (!n || n <= 0) return '';
+      return `<span class="text-amber-400 tracking-tight" title="${n} / 5">${'★'.repeat(n)}<span class="opacity-25">${'★'.repeat(5 - n)}</span></span>`;
+    }
+
+    const coverPalettes = [
+      'from-slate-800 to-slate-950',
+      'from-indigo-900 to-slate-950',
+      'from-emerald-900 to-slate-950',
+      'from-amber-900 to-stone-950',
+      'from-rose-950 to-slate-950',
+      'from-cyan-950 to-slate-950'
+    ];
+
+    function renderCover(book, idx, sizeClass = 'w-20 h-28') {
+      if (book.cover) {
+        return `<img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)}" loading="lazy" class="${sizeClass} object-cover rounded-md shrink-0 book-cover-spine bg-zinc-900" />`;
+      }
+      const grad = coverPalettes[idx % coverPalettes.length];
+      return `
+        <div class="${sizeClass} rounded-md shrink-0 book-cover-spine bg-gradient-to-br ${grad} border border-white/10 p-2.5 flex flex-col justify-between text-left select-none">
+          <span class="font-serif-display text-xs leading-tight text-zinc-100 line-clamp-3">${escapeHtml(book.title)}</span>
+          <span class="text-[9px] font-mono-meta text-zinc-400 truncate">${escapeHtml(book.author)}</span>
+        </div>
+      `;
+    }
+
+    function renderCard(book, idx, isFeatured = false) {
+      const tags = (book.shelves || []).slice(0, 3).map(t =>
+        `<span class="px-2 py-0.5 rounded text-[10px] font-mono-meta site-surface-muted border site-border site-text-subtle">${escapeHtml(t)}</span>`
+      ).join('');
+
+      const reviewHtml = book.review
+        ? `<p class="text-xs site-text-muted leading-relaxed line-clamp-3 pt-1">“${escapeHtml(book.review)}”</p>`
+        : '';
+
+      return `
+        <a href="${escapeHtml(book.link || '#')}" target="_blank" rel="noopener" class="book-card rounded-2xl border site-surface p-4 flex gap-4 items-start group">
+          ${renderCover(book, idx, isFeatured ? 'w-20 h-[118px]' : 'w-16 h-24')}
+          <div class="min-w-0 flex-1 space-y-1.5">
+            <h3 class="text-sm font-semibold leading-snug group-hover:underline underline-offset-2 line-clamp-2">${escapeHtml(book.title)}</h3>
+            <p class="text-xs site-text-muted truncate">${escapeHtml(book.author)}</p>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              ${renderStars(book.rating)}
+              ${book.dateRead ? `<span class="font-mono-meta text-[11px] site-text-subtle">${escapeHtml(book.dateRead)}</span>` : ''}
+            </div>
+            ${tags ? `<div class="flex flex-wrap gap-1 pt-0.5">${tags}</div>` : ''}
+            ${reviewHtml}
+          </div>
+        </a>
+      `;
+    }
+
+    function setTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.shelf-tab').forEach(btn => {
+        btn.classList.toggle('tab-active', btn.dataset.tab === tab);
+        if (btn.dataset.tab !== tab) btn.classList.add('site-surface', 'site-text-muted');
+        else btn.classList.remove('site-surface', 'site-text-muted');
+      });
+      renderShelf();
+    }
+
+    function renderShelf() {
+      const q = (document.getElementById('book-search').value || '').trim().toLowerCase();
+      let list = [];
+      if (activeTab === 'read') list = booksData.read || [];
+      else if (activeTab === 'favorites') list = (booksData.read || []).filter(b => b.rating === 5);
+      else if (activeTab === 'toRead') list = booksData.toRead || [];
+
+      if (q) {
+        list = list.filter(b =>
+          (b.title || '').toLowerCase().includes(q) ||
+          (b.author || '').toLowerCase().includes(q) ||
+          (b.shelves || []).some(s => s.toLowerCase().includes(q))
+        );
+      }
+
+      const grid = document.getElementById('books-grid');
+      const empty = document.getElementById('empty-state');
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = list.map((b, i) => renderCard(b, i)).join('');
+      }
+    }
+
+    function renderAll(statusLabel) {
+      if (booksData.profileUrl) {
+        document.getElementById('goodreads-profile-link').href = booksData.profileUrl;
+      }
+      document.getElementById('sync-status').textContent = statusLabel || (booksData.lastSynced ? 'Synced · ' + booksData.lastSynced : 'Connected to Goodreads');
+
+      const cr = booksData.currentlyReading || [];
+      const rd = booksData.read || [];
+      document.getElementById('stat-reading').textContent = cr.length;
+      document.getElementById('stat-read').textContent = rd.length;
+      document.getElementById('stat-favs').textContent = rd.filter(b => b.rating === 5).length;
+
+      const crSec = document.getElementById('currently-reading-section');
+      if (cr.length === 0) {
+        crSec.classList.add('hidden');
+      } else {
+        crSec.classList.remove('hidden');
+        document.getElementById('currently-reading-grid').innerHTML = cr.map((b, i) => renderCard(b, i, true)).join('');
+      }
+
+      setTab(activeTab);
+    }
+
+    function parseGoodreadsWidgetDiv(containerId) {
+      const root = document.getElementById(containerId);
+      if (!root) return null;
+      const cards = root.querySelectorAll('[class^="gr_custom_each_container_"]');
+      return Array.from(cards).map(card => {
+        const titleA = card.querySelector('[class^="gr_custom_title_"] a');
+        const authorA = card.querySelector('[class^="gr_custom_author_"] a');
+        const img = card.querySelector('[class^="gr_custom_book_container_"] img');
+        const tagsDiv = card.querySelector('[class^="gr_custom_tags_"]');
+        const reviewDiv = card.querySelector('[class^="gr_custom_review_"]');
+        const stars = card.querySelectorAll('img[src*="gr_flat_red_star_active"]').length;
+
+        let cover = img?.getAttribute('src') || '';
+        if (cover.includes('nophoto')) cover = '';
+        cover = cover.replace(/\._S[XY]\d+_(\.[a-zA-Z]+)$/, '$1');
+
+        const shelves = tagsDiv
+          ? tagsDiv.textContent.replace(/tagged:/i, '').split(',').map(s => s.trim()).filter(s => s && !['read', 'currently-reading', 'to-read'].includes(s))
+          : [];
+
+        return {
+          title: (titleA?.textContent || '').trim(),
+          author: (authorA?.textContent || '').trim(),
+          cover,
+          rating: stars,
+          dateRead: '',
+          shelves,
+          review: (reviewDiv?.textContent || '').trim(),
+          link: (titleA?.getAttribute('href') || '').replace(/\?utm_medium=.*$/, '')
+        };
+      }).filter(b => b.title);
+    }
+
+    function loadGoodreadsWidgetScript(userId, shelf, widgetId, limit) {
+      return new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.goodreads.com/review/custom_widget/${encodeURIComponent(userId)}.Books?cover_position=left&cover_size=medium&num_books=${limit}&order=d&shelf=${encodeURIComponent(shelf)}&show_author=1&show_cover=1&show_rating=1&show_review=1&show_tags=1&show_title=1&sort=date_read&widget_id=${widgetId}`;
+        script.onload = () => resolve(parseGoodreadsWidgetDiv(`gr_custom_widget_${widgetId}`));
+        script.onerror = () => resolve(null);
+        document.body.appendChild(script);
+      });
+    }
+
+    async function loadBooks() {
+      try {
+        const res = await fetch('/data/books.json', { cache: 'no-cache' });
+        booksData = await res.json();
+        renderAll();
+      } catch (e) {
+        console.error('Failed to load books.json', e);
+      }
+
+      const uid = booksData.goodreadsUserId || '206651661';
+      if (uid) {
+        const [cr, rd, tr] = await Promise.all([
+          loadGoodreadsWidgetScript(uid, 'currently-reading', 17101, 20),
+          loadGoodreadsWidgetScript(uid, 'read', 17102, 100),
+          loadGoodreadsWidgetScript(uid, 'to-read', 17103, 50)
+        ]);
+        if (cr !== null || rd !== null || tr !== null) {
+          booksData = {
+            ...booksData,
+            isDemo: false,
+            currentlyReading: cr ?? booksData.currentlyReading,
+            read: rd ?? booksData.read,
+            toRead: tr ?? booksData.toRead
+          };
+          renderAll('Live from Goodreads');
+        }
+      }
+    }
+
+    loadBooks();
+  </script>
+</body>
+</html>

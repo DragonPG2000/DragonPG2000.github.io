@@ -1,0 +1,85 @@
+{
+    "isDemo":  false,
+    "goodreadsUserId":  "206651661",
+    "profileUrl":  "https://www.goodreads.com/user/show/206651661-sunil-kumar-narayanan",
+    "lastSynced":  "2026-11-26",
+    "currentlyReading":  [
+                             {
+                                 "title":  "Cobalt Red: How the Blood of the Congo Powers Our Lives",
+                                 "author":  "Siddharth Kara",
+                                 "cover":  "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1663280304l/60827705.jpg",
+                                 "rating":  0,
+                                 "dateRead":  "",
+                                 "shelves":  [
+
+                                             ],
+                                 "review":  "",
+                                 "link":  "https://www.goodreads.com/review/show/9130401231"
+                             }
+                         ],
+    "read":  [
+                 {
+                     "title":  "From Third World to First: A Statesman’s Powerful Story of Transformation from Poverty to National Leadership",
+                     "author":  "Lee Kuan Yew",
+                     "cover":  "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1546080459l/144409.jpg",
+                     "rating":  5,
+                     "dateRead":  "",
+                     "shelves":  [
+
+                                 ],
+                     "review":  "",
+                     "link":  "https://www.goodreads.com/review/show/9132880846"
+                 },
+                 {
+                     "title":  "The Singapore Story: Memoirs of Lee Kuan Yew",
+                     "author":  "Lee Kuan Yew",
+                     "cover":  "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1646553382l/326981.jpg",
+                     "rating":  5,
+                     "dateRead":  "",
+                     "shelves":  [
+                                     "inspiring-real"
+                                 ],
+                     "review":  "",
+                     "link":  "https://www.goodreads.com/review/show/9132879769"
+                 },
+                 {
+                     "title":  "Lee Kuan Yew: Hard Truths To Keep Singapore Going",
+                     "author":  "Zuraidah Ibrahim",
+                     "cover":  "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1312422540l/10379147.jpg",
+                     "rating":  5,
+                     "dateRead":  "",
+                     "shelves":  [
+
+                                 ],
+                     "review":  "",
+                     "link":  "https://www.goodreads.com/review/show/9132880183"
+                 },
+                 {
+                     "title":  "Deng Xiaoping and the Transformation of China",
+                     "author":  "Ezra F. Vogel",
+                     "cover":  "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328018977l/11472345.jpg",
+                     "rating":  5,
+                     "dateRead":  "",
+                     "shelves":  [
+
+                                 ],
+                     "review":  "",
+                     "link":  "https://www.goodreads.com/review/show/9132881099"
+                 },
+                 {
+                     "title":  "One Man\u0027s View of the World",
+                     "author":  "Lee Kuan Yew",
+                     "cover":  "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1375801346l/18297494.jpg",
+                     "rating":  5,
+                     "dateRead":  "",
+                     "shelves":  [
+
+                                 ],
+                     "review":  "",
+                     "link":  "https://www.goodreads.com/review/show/9132880395"
+                 }
+             ],
+    "toRead":  [
+
+               ]
+}

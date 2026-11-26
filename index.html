@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunil Kumar Narayanan</title>
+  <meta name="description" content="Sunil Kumar Narayanan, Applied Researcher at Geomagical Labs researching world models to power IKEA's virtual furnishing experience." />
+  <meta property="og:title" content="Sunil Kumar Narayanan" />
+  <meta property="og:description" content="Applied Researcher at Geomagical Labs researching world models to power IKEA's virtual furnishing experience." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dragonpg2000.github.io/" />
+  <meta property="og:image" content="https://dragonpg2000.github.io/assets/img/prof_pic.webp" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@gaussiannerf" />
+  <link rel="icon" type="image/webp" href="/assets/img/prof_pic.webp" />
+  <script>
+    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f2f0ea;
+      --border: rgba(24, 24, 27, 0.10);
+      --border-strong: rgba(24, 24, 27, 0.22);
+      --fg: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --accent: #2563eb;
+      --badge-bg: #eef2ff;
+      --badge-fg: #3730a3;
+      --nav-bg: rgba(250, 249, 246, 0.86);
+      --stage-bg: radial-gradient(circle at 50% 42%, #f4f1ea 0%, #e4dfd4 100%);
+    }
+
+    html.dark {
+      --bg: #0b0d11;
+      --surface: #12151c;
+      --surface-muted: #181c26;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --fg: #f4f4f5;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --accent: #38bdf8;
+      --badge-bg: rgba(56, 189, 248, 0.14);
+      --badge-fg: #7dd3fc;
+      --nav-bg: rgba(11, 13, 17, 0.84);
+      --stage-bg: radial-gradient(circle at 50% 40%, #1d2536 0%, #0d1017 78%);
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-serif-display { font-family: "Instrument Serif", Georgia, serif; }
+    .font-mono-meta { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+    .spectral-bar {
+      background: linear-gradient(90deg, #6366f1 0%, #3b82f6 22%, #06b6d4 44%, #10b981 64%, #f59e0b 82%, #ef4444 100%);
+    }
+
+    .site-surface { background-color: var(--surface); border-color: var(--border); }
+    .site-surface-muted { background-color: var(--surface-muted); border-color: var(--border); }
+    .site-border { border-color: var(--border); }
+    .site-text-muted { color: var(--muted); }
+    .site-text-subtle { color: var(--subtle); }
+    .site-accent-pill { background-color: var(--badge-bg); color: var(--badge-fg); }
+    .site-link { color: var(--accent); }
+
+    .site-nav {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: var(--border);
+    }
+
+    .funko-stage {
+      background: var(--stage-bg);
+    }
+
+    .hover-card {
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .hover-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 420px;
+      --poster-color: transparent;
+      outline: none;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen">
+  <div class="h-[2px] w-full spectral-bar opacity-90"></div>
+
+  <header class="site-nav sticky top-0 z-40 border-b">
+    <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight text-sm hover:opacity-80 transition-opacity">
+        <span class="w-2.5 h-2.5 rounded-full spectral-bar"></span>
+        <span>Sunil Kumar</span>
+        <span class="font-mono-meta text-xs site-text-subtle hidden sm:inline">/ @gaussiannerf</span>
+      </a>
+
+      <nav class="flex items-center gap-5 text-xs sm:text-sm font-medium">
+        <a href="/" style="color: var(--fg);" class="relative after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-[2px] after:rounded-full after:bg-sky-400">Home</a>
+        <a href="/research/" class="site-text-muted hover:opacity-100 transition-opacity">Research</a>
+        <a href="/books/" class="site-text-muted hover:opacity-100 transition-opacity">Books</a>
+        <a href="#experience" class="site-text-muted hover:opacity-100 transition-opacity hidden sm:inline">Experience</a>
+        <a href="/assets/pdf/sunil_academic_cv_official.pdf" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full border site-border site-surface text-xs font-medium hover:opacity-85 transition-opacity inline-flex items-center gap-1">
+          CV ↗
+        </a>
+        <button onclick="toggleTheme()" aria-label="Toggle color theme" class="p-1.5 rounded-lg border site-border site-surface-muted hover:opacity-80 transition-opacity">
+          <span id="theme-icon">☀️</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 pt-12 pb-24 space-y-20">
+    <!-- HERO -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium site-accent-pill border site-border">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Applied Researcher · Geomagical Labs (IKEA)</span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="text-5xl sm:text-6xl font-semibold tracking-tight leading-[1.05]">
+            Hi, I am <span class="font-serif-display font-normal italic">Sunil</span>
+          </h1>
+          <p class="text-base sm:text-lg site-text-muted leading-relaxed">
+            I am researching <strong class="font-medium" style="color: var(--fg);">world models</strong> to power IKEA's virtual furnishing experience at <a href="https://geomagical.com/" target="_blank" rel="noopener" class="site-link hover:underline underline-offset-4">Geomagical Labs</a>.
+          </p>
+        </div>
+
+        <p class="text-sm sm:text-[15px] site-text-muted leading-relaxed max-w-2xl">
+          Prior to this, I completed my M.S. in Computer Science at <strong class="font-medium" style="color: var(--fg);">Georgia Tech</strong>, advised by <a href="https://ganlumomo.github.io/" target="_blank" rel="noopener" class="site-link hover:underline underline-offset-4">Dr. Lu Gan</a>, exploring 3D scene representations with a focus on hyperspectral environments. Beyond research, I enjoy tinkering with graphics, reading non-fiction (memoirs, history, and investigative pieces), and the occasional game.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-2">
+          <a href="/research/" class="px-4 py-2.5 rounded-lg text-xs font-medium inline-flex items-center gap-2 transition-opacity hover:opacity-90" style="background-color: var(--fg); color: var(--bg);">
+            Explore My Research →
+          </a>
+          <button onclick="copyEmail()" class="px-3.5 py-2.5 rounded-lg text-xs font-medium site-surface border site-border hover:opacity-80 transition-opacity inline-flex items-center gap-1.5">
+            <span id="email-btn-label">Email</span>
+          </button>
+          <a href="https://scholar.google.com/citations?user=cKyEscMAAAAJ" target="_blank" rel="noopener" class="px-3.5 py-2.5 rounded-lg text-xs font-medium site-surface border site-border hover:opacity-80 transition-opacity">Scholar</a>
+          <a href="https://github.com/DragonPG2000" target="_blank" rel="noopener" class="px-3.5 py-2.5 rounded-lg text-xs font-medium site-surface border site-border hover:opacity-80 transition-opacity">GitHub</a>
+          <a href="https://x.com/gaussiannerf" target="_blank" rel="noopener" class="px-3.5 py-2.5 rounded-lg text-xs font-medium site-surface border site-border hover:opacity-80 transition-opacity">X</a>
+          <a href="https://www.linkedin.com/in/sunil-kumar-0a3a36145/" target="_blank" rel="noopener" class="px-3.5 py-2.5 rounded-lg text-xs font-medium site-surface border site-border hover:opacity-80 transition-opacity">LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- 3D FUNKO POP VIEWER -->
+      <div class="lg:col-span-5">
+        <div class="funko-stage relative rounded-2xl overflow-hidden border site-border shadow-2xl">
+          <model-viewer
+            id="funko-viewer"
+            src="/assets/models/fp_mine.glb"
+            alt="3D Funko Pop of Sunil Kumar Narayanan"
+            camera-controls
+            auto-rotate
+            auto-rotate-delay="0"
+            rotation-per-second="22deg"
+            shadow-intensity="1.15"
+            shadow-softness="0.85"
+            exposure="1.08"
+            environment-image="neutral"
+            interaction-prompt="none"
+            camera-target="0m 0m 0m"
+            camera-orbit="20deg 82deg 2.4m"
+            field-of-view="36deg"
+            min-camera-orbit="auto 35deg 1.4m"
+            max-camera-orbit="auto 115deg 4.0m"
+            touch-action="pan-y">
+          </model-viewer>
+
+          <div class="absolute top-3 left-3 pointer-events-none">
+            <span class="px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md text-[11px] font-mono-meta text-zinc-100 border border-white/10">
+              Mini Sunil · 3D
+            </span>
+          </div>
+
+          <div class="absolute bottom-3 left-3 right-3 bg-black/50 backdrop-blur-md rounded-xl px-3 py-1.5 border border-white/10 flex items-center justify-between text-[11px] font-mono-meta text-zinc-200">
+            <span class="opacity-85">Drag to orbit · Scroll to zoom</span>
+            <button id="spin-toggle" onclick="toggleSpin()" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 transition-colors">
+              Pause
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEYOND RESEARCH -->
+    <section id="beyond" class="space-y-5">
+      <div class="flex items-end justify-between border-b site-border pb-3">
+        <div>
+          <p class="text-xs font-mono-meta uppercase tracking-wider site-text-subtle">More Than Papers</p>
+          <h2 class="text-2xl font-semibold tracking-tight mt-0.5">What Else I'm Into</h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="hover-card rounded-2xl border site-surface p-5 space-y-2.5">
+          <div class="w-8 h-8 rounded-lg site-surface-muted border site-border flex items-center justify-center text-sm">🧊</div>
+          <h3 class="text-sm font-semibold">Tinkering with Graphics</h3>
+          <p class="text-xs site-text-muted leading-relaxed">
+            Playing with 3D pipelines, shaders, digital twins, and small visual experiments, like turning myself into the 3D Funko Pop above.
+          </p>
+        </div>
+        <a href="/books/" class="block hover-card rounded-2xl border site-surface p-5 space-y-2.5 group">
+          <div class="flex items-center justify-between">
+            <div class="w-8 h-8 rounded-lg site-surface-muted border site-border flex items-center justify-center text-sm">📚</div>
+            <span class="text-xs font-mono-meta site-link group-hover:translate-x-0.5 transition-transform">Bookshelf →</span>
+          </div>
+          <h3 class="text-sm font-semibold">Non-Fiction Reading</h3>
+          <p class="text-xs site-text-muted leading-relaxed">
+            Hooked on memoirs, history, and long-form investigative journalism. Always happy to swap recommendations.
+          </p>
+        </a>
+        <div class="hover-card rounded-2xl border site-surface p-5 space-y-2.5">
+          <div class="w-8 h-8 rounded-lg site-surface-muted border site-border flex items-center justify-center text-sm">🎮</div>
+          <h3 class="text-sm font-semibold">The Occasional Game</h3>
+          <p class="text-xs site-text-muted leading-relaxed">
+            Stepping away from models and papers to unwind with a great game whenever time allows.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & NEWS -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div id="experience" class="lg:col-span-7 space-y-6">
+        <div class="flex items-end justify-between border-b site-border pb-3">
+          <div>
+            <p class="text-xs font-mono-meta uppercase tracking-wider site-text-subtle">Journey</p>
+            <h2 class="text-2xl font-semibold tracking-tight mt-0.5">Experience</h2>
+          </div>
+          <a href="/assets/pdf/sunil_academic_cv_official.pdf" target="_blank" rel="noopener" class="text-xs font-medium site-link hover:underline underline-offset-4">Full CV (PDF) ↗</a>
+        </div>
+
+        <div class="relative pl-5 border-l site-border space-y-6">
+          <div class="relative">
+            <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full spectral-bar"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-semibold">Applied Researcher · <a href="https://geomagical.com/" target="_blank" rel="noopener" class="site-link hover:underline">Geomagical Labs</a></h3>
+              <span class="text-xs font-mono-meta site-text-subtle">2026 - Present</span>
+            </div>
+            <p class="text-xs sm:text-sm site-text-muted mt-1">Researching world models to power IKEA's virtual furnishing experience.</p>
+          </div>
+          <div class="relative">
+            <span class="absolute -left-[24px] top-1.5 w-2 h-2 rounded-full border site-border site-surface-muted"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-semibold">M.S. CS &amp; Research Assistant · Georgia Tech</h3>
+              <span class="text-xs font-mono-meta site-text-subtle">2023 - 2025</span>
+            </div>
+            <p class="text-xs sm:text-sm site-text-muted mt-1">Hyperspectral 3D reconstruction (NeRFs, 3DGS, Diffusion) with Dr. Lu Gan. TA for OMSCS.</p>
+          </div>
+          <div class="relative">
+            <span class="absolute -left-[24px] top-1.5 w-2 h-2 rounded-full border site-border site-surface-muted"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-semibold">AI Research Intern · Shein AI</h3>
+              <span class="text-xs font-mono-meta site-text-subtle">Summer 2024 · Palo Alto</span>
+            </div>
+            <p class="text-xs sm:text-sm site-text-muted mt-1">3D Virtual Try-on for the Shein Studio platform.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="news" class="lg:col-span-5 space-y-6">
+        <div class="border-b site-border pb-3">
+          <p class="text-xs font-mono-meta uppercase tracking-wider site-text-subtle">Updates</p>
+          <h2 class="text-2xl font-semibold tracking-tight mt-0.5">News</h2>
+        </div>
+        <ul class="space-y-4 text-xs sm:text-sm">
+          <li class="flex gap-3.5 items-start">
+            <span class="font-mono-meta text-xs site-text-subtle shrink-0 pt-0.5">2026.01</span>
+            <p class="site-text-muted leading-relaxed">Joined <strong style="color: var(--fg);">Geomagical Labs</strong> as an Applied Researcher building world models for photorealistic digital twins.</p>
+          </li>
+          <li class="flex gap-3.5 items-start">
+            <span class="font-mono-meta text-xs site-text-subtle shrink-0 pt-0.5">2025.11</span>
+            <p class="site-text-muted leading-relaxed"><a href="/research/" class="site-link hover:underline">DDHGS</a> accepted to <strong style="color: var(--fg);">3DV 2026</strong>.</p>
+          </li>
+          <li class="flex gap-3.5 items-start">
+            <span class="font-mono-meta text-xs site-text-subtle shrink-0 pt-0.5">2025.06</span>
+            <p class="site-text-muted leading-relaxed"><a href="/research/" class="site-link hover:underline">Hyperspectral NeRF</a> accepted as a <strong style="color: var(--fg);">Spotlight</strong> at CVPR 2025 Workshop.</p>
+          </li>
+          <li class="flex gap-3.5 items-start">
+            <span class="font-mono-meta text-xs site-text-subtle shrink-0 pt-0.5">2024.12</span>
+            <p class="site-text-muted leading-relaxed">Completed M.S. in Computer Science at <strong style="color: var(--fg);">Georgia Tech</strong>.</p>
+          </li>
+          <li class="flex gap-3.5 items-start">
+            <span class="font-mono-meta text-xs site-text-subtle shrink-0 pt-0.5">2024.06</span>
+            <p class="site-text-muted leading-relaxed">Joined <strong style="color: var(--fg);">Shein AI</strong> in Palo Alto as an AI Research Intern.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="rounded-2xl border site-surface p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="space-y-1.5 max-w-xl">
+        <h2 class="text-xl font-semibold tracking-tight">Say hello</h2>
+        <p class="text-xs sm:text-sm site-text-muted leading-relaxed">
+          If you're interested in collaboration, want to geek out about research, or just want to say hello, feel free to reach out by email.
+        </p>
+      </div>
+      <button onclick="copyEmail()" class="px-4 py-2.5 rounded-lg text-xs font-mono-meta font-medium border site-border site-surface-muted hover:opacity-85 transition-opacity shrink-0">
+        skumarn704@gmail.com
+      </button>
+    </section>
+  </main>
+
+  <footer class="border-t site-border">
+    <div class="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs site-text-subtle">
+      <div>© 2026 Sunil Kumar Narayanan</div>
+      <div class="flex items-center gap-4">
+        <a href="/research/" class="hover:underline">Research</a>
+        <a href="/books/" class="hover:underline">Books</a>
+        <a href="https://scholar.google.com/citations?user=cKyEscMAAAAJ" target="_blank" rel="noopener" class="hover:underline">Scholar</a>
+        <a href="https://github.com/DragonPG2000" target="_blank" rel="noopener" class="hover:underline">GitHub</a>
+        <a href="https://x.com/gaussiannerf" target="_blank" rel="noopener" class="hover:underline">X</a>
+        <a href="https://www.linkedin.com/in/sunil-kumar-0a3a36145/" target="_blank" rel="noopener" class="hover:underline">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function syncThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      syncThemeIcon();
+    }
+    syncThemeIcon();
+
+    function toggleSpin() {
+      const mv = document.getElementById('funko-viewer');
+      const btn = document.getElementById('spin-toggle');
+      if (mv.hasAttribute('auto-rotate')) {
+        mv.removeAttribute('auto-rotate');
+        btn.textContent = 'Spin';
+      } else {
+        mv.setAttribute('auto-rotate', '');
+        btn.textContent = 'Pause';
+      }
+    }
+    function copyEmail() {
+      navigator.clipboard?.writeText('skumarn704@gmail.com');
+      const lbl = document.getElementById('email-btn-label');
+      lbl.textContent = 'Copied!';
+      setTimeout(() => { lbl.textContent = 'Email'; }, 1500);
+    }
+  </script>
+</body>
+</html>

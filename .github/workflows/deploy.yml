@@ -23,7 +23,7 @@ jobs:
           mkdir -p _site_dist/assets/img/publication_preview _site_dist/assets/models _site_dist/assets/pdf _site_dist/assets/video
           cp index.html 404.html .nojekyll _site_dist/
           cp -r research books publications data _site_dist/
-          cp assets/models/fp_mine.glb _site_dist/assets/models/
+          cp assets/models/funko_pop.glb _site_dist/assets/models/
           cp assets/video/hs-nerf.mp4 _site_dist/assets/video/
           cp assets/img/prof_pic.webp _site_dist/assets/img/
           cp assets/img/publication_preview/ddhgs-moving-camera.gif _site_dist/assets/img/publication_preview/
